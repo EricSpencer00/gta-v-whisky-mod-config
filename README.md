@@ -1,4 +1,4 @@
-# GTA V Legacy on Whisky: mod-enabled free-roam configuration
+# GTA V Legacy on Whisky: free-roam configuration
 
 Portable configuration for running a licensed copy of **GTA V Legacy** in
 single-player Story Mode through Whisky on Apple Silicon macOS.
@@ -37,6 +37,6 @@ The configuration is for Story Mode only. Do not use mod files in GTA Online.
 
 ## Notes
 
-`SkipIntro.asi` was verified as loading through `asiloader.log` and reaching Story Mode free roam. Script Hook V trainers such as Menyoo and Native Trainer were not included because they stall in this Whisky Wine runtime.
+`SkipIntro.asi` was verified as loading through `asiloader.log` and reaching Story Mode free roam. Script Hook V trainers such as Menyoo and Native Trainer were not included because they stall in this Whisky Wine runtime. OpenIV’s archive editor and `OpenIV.asi` also do not load successfully in this Whisky Wine runtime, so archive-replacement mods are not part of this verified setup.
 
 For lowest input latency, use fullscreen and the supplied VSync-off settings.
