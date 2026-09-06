@@ -52,6 +52,10 @@ OpenIV’s archive editor and `OpenIV.asi` did not load successfully in this Whi
 
 For lowest input latency, use fullscreen and the supplied VSync-off settings.
 
-Giga's controller bindings are **hold LB + D-pad Right** to open or close, **D-pad** to navigate, **A** to select, and **B** to go back. Closing the menu returns to gameplay. The Xbox Bluetooth controller is detected as XInput player 1; physical movement validation is still pending.
+Giga's controller bindings are **hold LB + D-pad Right** to open or close, **D-pad** to navigate, **A** to select, and **B** to go back. Closing the menu returns to gameplay. The Xbox Bluetooth controller is detected as XInput player 1, and gameplay was confirmed working by the user after the launcher changes below.
+
+The launcher enables background controller events and selects SDL's Xbox HIDAPI backend with `SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1`, `SDL_JOYSTICK_MFI=0`, `SDL_JOYSTICK_HIDAPI=1`, and `SDL_JOYSTICK_HIDAPI_XBOX=1`. Restart the bottle after changing these so Wine's controller service inherits them. This combination was verified; the individual variables were not tested separately.
+
+The native HID experiment was removed because it mapped the right stick and triggers incorrectly. If you applied that experiment, remove its `EnableHidraw` value under `HKLM\System\CurrentControlSet\Services\winebus` before restarting. A fresh setup does not need that registry change.
 
 Use Giga's Settings → Profile → Save All Settings to persist the mod options. It writes `GigarazorSettings.dat` and `ExtrasSettings.dat` under `%LOCALAPPDATA%\BroMenu`. Keep these and GTA's profile settings in a local backup; they are not included in this public repository.
