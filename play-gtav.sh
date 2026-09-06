@@ -18,6 +18,7 @@ fi
 
 export WINEPREFIX="$GTA_V_BOTTLE"
 export WINEMSYNC=1
+export WINEDLLOVERRIDES="${WINEDLLOVERRIDES:+$WINEDLLOVERRIDES;}d3dx11_43=n,b"
 export WINEDEBUG=-all
 export DYLD_FALLBACK_LIBRARY_PATH="$WINE_ROOT/lib:/usr/local/lib:/usr/lib"
 export DXMT_CONFIG_FILE="$GTA_V_GAME_DIR/dxmt.conf"
