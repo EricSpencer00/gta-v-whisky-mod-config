@@ -1,0 +1,25 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scripts-macos:
+    # The stock macOS bash 3.2 and BSD tools are what users have.
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: /bin/bash --version && /bin/bash tests/run.sh
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q shellcheck libxml2-utils gcc-mingw-w64-x86-64 wine64 wine
+      - run: shellcheck -x ./*.sh ./*.command lib/*.sh tests/*.sh fiber-fix/build.sh
+      - run: xmllint --noout config/settings-low-latency.xml
+      - run: bash tests/run.sh
+      - run: bash tests/fiber-fix-wine.sh
